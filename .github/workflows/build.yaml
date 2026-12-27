@@ -59,3 +59,12 @@ jobs:
           tags: |
             ghcr.io/yks118/docker-caddy-bunny-dns-cloudflare-r2:latest
             ghcr.io/yks118/docker-caddy-bunny-dns-cloudflare-r2:${{ steps.caddy_ver.outputs.version }}
+
+      - name: Delete old untagged versions
+        if: steps.check_image.outputs.skip == 'false'
+        uses: actions/delete-package-versions@v5
+        with:
+          package-name: "docker-caddy-bunny-dns-cloudflare-r2"
+          package-type: "container"
+          min-versions-to-keep: 5
+          delete-only-untagged-versions: "false"
